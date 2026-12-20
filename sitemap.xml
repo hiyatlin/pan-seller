@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 發布前替換：hiyatlin.github.io/pan-seller 改為正式網域（GitHub Pages 子網域或自有網域） -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://hiyatlin.github.io/pan-seller/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hiyatlin.github.io/pan-seller/free-shipping-plan.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hiyatlin.github.io/pan-seller/sell-1000.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hiyatlin.github.io/pan-seller/shopee-vs-own-store.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>

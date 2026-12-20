@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蝦皮手續費計算機｜賣多少實拿多少？盤pan利潤精算</title>
+<meta name="description" content="免費蝦皮手續費與利潤試算：輸入售價、成本、運費與可調費率，立即算出實拿金額與淨利。範例費率依2026年12月查證資料整理，非官方、不保證獲利，實際以賣家中心結算為準。">
+<!-- 發布前替換：canonical 與 og:url 的 hiyatlin.github.io/pan-seller 改為正式網域 -->
+<link rel="canonical" href="https://hiyatlin.github.io/pan-seller/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="盤pan">
+<meta property="og:title" content="蝦皮手續費計算機｜賣多少實拿多少？盤pan利潤精算">
+<meta property="og:description" content="輸入售價、成本、運費與費率，算出蝦皮訂單實拿與淨利。範例估算、非官方，實際以賣家中心結算為準。">
+<meta property="og:url" content="https://hiyatlin.github.io/pan-seller/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"蝦皮賣1000元實拿多少？","acceptedAnswer":{"@type":"Answer","text":"以範例費率估算：成交手續費8%（80元）＋金流／系統處理費2.5%（25元）＋免運方案一6.5%（65元），合計扣170元，實拿約830元，未扣商品成本與賣家負擔運費。檔期再加收4%時實拿約790元。實際費率依品類與參加方案不同，以賣家中心結算為準。"}},
+{"@type":"Question","name":"蝦皮手續費包含哪些項目？","acceptedAnswer":{"@type":"Answer","text":"常見項目包括依品類的成交手續費（查證範圍約4.0%至9.5%，常見值約8%）、金流／系統處理費2.5%、免運專案費用（方案一6.5%或方案二每單65元），活動檔期、蝦幣回饋、較長備貨等還可能另有加收。"}},
+{"@type":"Question","name":"這個計算機是蝦皮官方工具嗎？","acceptedAnswer":{"@type":"Answer","text":"不是。盤pan是非官方的範例估算工具，不保證獲利；費率可自行修改，實際金額請以賣家中心公告與訂單結算為準。"}}
+]}
+</script>
+<style>
+:root{--ink:#1c1a17;--rice:#f6f0e2;--paper:#fffdf7;--accent:#c4501b;--muted:#6b6459;--line:#e3dac7}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--rice);color:var(--ink);line-height:1.75}
+header{background:var(--ink);color:var(--rice);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.logo{font-size:24px;font-weight:800;letter-spacing:2px}.logo span{color:#e8a13a}
+nav a{color:var(--rice);text-decoration:none;margin-left:16px;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:30px;line-height:1.35;margin:10px 0}h2{font-size:22px;margin:36px 0 10px;border-left:5px solid var(--accent);padding-left:10px}
+.lead{color:var(--muted);font-size:17px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;margin:20px 0}
+label{display:block;font-size:14px;font-weight:700;margin:14px 0 4px}
+input{width:100%;padding:12px;font-size:17px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:25px}}
+.result{background:var(--ink);color:var(--rice);border-radius:12px;padding:18px;margin-top:20px;font-size:17px}
+.result b{font-size:26px;color:#e8a13a}.result .neg{color:#ff8a70}
+table{width:100%;border-collapse:collapse;background:var(--paper);margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:right}th{background:#efe6d2}th:first-child,td:first-child{text-align:left}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:13px 24px;border-radius:10px;font-weight:800;margin:10px 0}
+.note{font-size:13px;color:var(--muted)}
+.faq dt{font-weight:800;margin-top:18px}.faq dd{margin:4px 0 0}
+footer{border-top:1px solid var(--line);padding:22px 18px;font-size:13px;color:var(--muted);max-width:860px;margin:0 auto}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header><div class="logo">盤<span>pan</span></div>
+<nav><a href="index.html">手續費計算機</a><a href="free-shipping-plan.html">免運方案比較</a><a href="sell-1000.html">賣1000實拿多少</a><a href="shopee-vs-own-store.html">蝦皮 vs 官網</a></nav></header>
+<main>
+<h1>蝦皮手續費計算機：賣多少、實拿多少，先盤一次</h1>
+<p class="lead">盤一盤，實拿多少一目了然。輸入售價、成本、運費與費率，立即算出這一單扣完平台費用後實拿多少、淨利還剩多少。免登入、不蒐集資料。</p>
+
+<section class="card" aria-label="蝦皮手續費簡易計算器">
+<h2 style="margin-top:0">簡易計算器</h2>
+<div class="grid">
+<div><label for="price">商品售價（NT$）</label><input id="price" type="number" min="0" step="1" value="1000"></div>
+<div><label for="cost">商品成本（NT$）</label><input id="cost" type="number" min="0" step="1" value="600"></div>
+<div><label for="shipping">賣家負擔運費（NT$）</label><input id="shipping" type="number" min="0" step="1" value="60"></div>
+<div><label for="feeDeal">成交手續費率 %（範例 8，可修改）</label><input id="feeDeal" type="number" min="0" step="0.1" value="8"></div>
+<div><label for="feePay">金流／系統處理費率 %（範例 2.5，可修改）</label><input id="feePay" type="number" min="0" step="0.1" value="2.5"></div>
+<div><label for="feeShip">免運方案費率 %（範例 6.5，可修改）</label><input id="feeShip" type="number" min="0" step="0.1" value="6.5"></div>
+</div>
+<div class="result" id="result" aria-live="polite"></div>
+<p class="note">預設費率為範例估算（成交費常見值約 8%＋金流 2.5%＋免運方案一 6.5%，合計 17%），依 2026 年 12 月查證資料整理；你的品類與參加方案不同，請改成自己的費率。免運方案二為每單固定 65 元時，可把免運費率改為「65 ÷ 售價 × 100」粗估，或直接用完整工具比較。注意：金流費的計算基礎可能包含買家支付的運費，簡易版未計入此項。</p>
+<a class="btn" href="https://muse.ai/s/xia-pi-li-run-jing-suan-ss7j94xbxh9f0/46Tqv49Rc6ie1R4QgGr5gwbliPvNTgviMNWIOFcFNf8">用盤pan完整工具試算（反推定價・方案比較・批次）</a>
+</section>
+
+<h2>蝦皮一單到底扣哪些費用？</h2>
+<p>依 2026 年 12 月查證資料（2026/12/11 新制後口徑），一般賣家常見扣款項目如下。費率常調整，實際以賣家中心公告與訂單結算為準。</p>
+<table>
+<tr><th>項目</th><th>查證口徑</th><th>1,000 元範例</th></tr>
+<tr><td>成交手續費</td><td>依品類約 4.0%–9.5%，常見值約 8%</td><td>約 80 元</td></tr>
+<tr><td>金流／系統處理費</td><td>2.5%（計算基礎含買家付的運費）</td><td>25 元</td></tr>
+<tr><td>免運專案</td><td>方案一 6.5%，或方案二每單 65 元</td><td>65 元</td></tr>
+<tr><td>活動檔期加收</td><td>一般賣家可能 +4%（商城 5%，豁免條件除外）</td><td>+40 元</td></tr>
+<tr><td>蝦幣回饋服務費</td><td>5% 回饋收 1.5%；10% 回饋收 3.0%（同時參加免運可降為 2.5%）</td><td>15／30／25 元</td></tr>
+<tr><td>預購（較長備貨）服務費</td><td>備貨 2 天收 2%；3 天以上收 3%</td><td>20／30 元</td></tr>
+</table>
+<p>用範例費率（8%＋2.5%＋6.5%＝17%）粗估：賣 500 元實拿約 415 元、賣 1,000 元實拿約 830 元、賣 2,000 元實拿約 1,660 元；檔期再加 4% 時，1,000 元實拿約 790 元。以上未扣商品成本、賣家負擔運費、包材與廣告。</p>
+
+<h2>先看這三篇，再決定怎麼定價</h2>
+<ul>
+<li><a href="free-shipping-plan.html">免運方案一 vs 方案二哪個划算？客單價 1,000 元是分水嶺</a></li>
+<li><a href="sell-1000.html">蝦皮賣 1,000 元實拿多少？逐項拆給你看</a></li>
+<li><a href="shopee-vs-own-store.html">蝦皮 vs 官網抽成比較：一筆 1,000 元各通路實拿</a></li>
+</ul>
+
+<h2>常見問題</h2>
+<dl class="faq">
+<dt>蝦皮賣 1,000 元實拿多少？</dt>
+<dd>以範例費率估算：成交費 8%（80 元）＋金流 2.5%（25 元）＋免運方案一 6.5%（65 元），合計扣 170 元，實拿約 830 元，未扣成本與賣家負擔運費；檔期加收 4% 時約 790 元。品類費率不同，數字就要重算。</dd>
+<dt>成交手續費全店可以套同一個百分比嗎？</dt>
+<dd>不建議。成交費依品類約落在 4.0%–9.5%；若你的品類實際是 9.5% 卻用 8% 估，1,000 元訂單就少算 15 元，訂單量大時差距更明顯。</dd>
+<dt>金流費為什麼比我算的多？</dt>
+<dd>金流／系統處理費 2.5% 的計算基礎可能包含買家支付的運費。例如商品 500 元、買家付運費 60 元，基礎 560 元的 2.5% 是 14 元，不是 12.5 元。</dd>
+<dt>這個計算機是蝦皮官方工具嗎？</dt>
+<dd>不是。盤pan 是非官方範例估算工具，不保證獲利；實際費率與結算請以賣家中心為準。</dd>
+</dl>
+</main>
+<footer>盤pan｜非蝦皮官方工具。以上為範例估算，未扣包材、廣告、退貨等成本；費率依 2026 年 12 月查證資料整理，實際以賣家中心公告與訂單結算為準，不保證獲利。</footer>
+<script>
+(function(){
+  var ids=["price","cost","shipping","feeDeal","feePay","feeShip"];
+  function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)||v<0?0:v;}
+  function fmt(n){return "NT$"+Math.round(n).toLocaleString("zh-TW");}
+  function calc(){
+    var price=num("price"),cost=num("cost"),ship=num("shipping");
+    var rate=num("feeDeal")+num("feePay")+num("feeShip");
+    var fees=price*rate/100;
+    var take=price-fees;
+    var profit=take-cost-ship;
+    var margin=price>0?(profit/price*100):0;
+    document.getElementById("result").innerHTML=
+      "總費率 "+rate.toFixed(1)+"%｜平台扣款約 "+fmt(fees)+"<br>"+
+      "實拿約 <b>"+fmt(take)+"</b>（未扣成本與運費）<br>"+
+      "淨利約 <b class='"+(profit<0?"neg":"")+"'>"+fmt(profit)+"</b>（淨利率約 "+margin.toFixed(1)+"%）";
+  }
+  ids.forEach(function(id){document.getElementById(id).addEventListener("input",calc);});
+  calc();
+})();
+</script>
+</body>
+</html>

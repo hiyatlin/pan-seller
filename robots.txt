@@ -1,0 +1,5 @@
+# 發布前替換：hiyatlin.github.io/pan-seller 改為正式網域
+User-agent: *
+Allow: /
+
+Sitemap: https://hiyatlin.github.io/pan-seller/sitemap.xml
